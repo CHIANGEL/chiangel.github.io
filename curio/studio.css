@@ -17,7 +17,7 @@ footer{height:var(--foot);padding-bottom:env(safe-area-inset-bottom)}footer:afte
 nav{gap:clamp(4px,1vw,20px);padding:6px;overflow:auto;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav button{padding:9px 17px;border:1px solid transparent;font-size:14px;border-radius:14px;gap:10px;color:var(--sub)}nav button svg{width:34px;height:34px;stroke-width:1.5}
 nav button[aria-current=true]{color:var(--ink);background:var(--card);border-color:var(--line);box-shadow:0 3px 6px #243d3910}
-main,#mount,iframe{width:100%;height:calc(100dvh - var(--head) - var(--foot));display:block;min-height:505px;border:0}
+main,#mount,iframe{width:100%;height:calc(100dvh - var(--head) - var(--foot));display:block;min-height:458px;border:0}
 #mount{position:absolute;inset:0}dialog{position:fixed;width:min(400px,90vw);background:var(--base);color:var(--ink);padding:30px;border:1px solid var(--line);border-radius:23px;box-shadow:0 20px 75px #12182622}
 dialog::backdrop{background:#101b23a1;backdrop-filter:blur(4px)}dialog p{font-size:15px;line-height:1.75;margin:14px 0 22px;color:var(--sub)}dialog h2{margin-top:22px;font-size:23px}dialog small{color:var(--accent)}dialog a{font-weight:650;display:block}dialog button{position:absolute;top:18px;right:18px}
 #error{position:absolute;inset:45% 0;text-align:center}#error button{color:var(--accent)}
@@ -26,6 +26,8 @@ dialog::backdrop{background:#101b23a1;backdrop-filter:blur(4px)}dialog p{font-si
 @media(max-width:790px){
 :root{--head:57px;--foot:calc(78px + env(safe-area-inset-bottom));--pad:20px}.turn,.brand small{display:none}.brand{gap:7px}.brand strong{font-size:17px}.brand img{width:29px;height:29px}.actions{gap:15px}.square{width:34px;height:34px}#about{font-size:13px;gap:5px}#about svg,.square svg{width:17px;height:17px}
 footer{padding-left:6px;padding-right:6px}nav{width:100%;gap:2px;padding:5px 1px}nav button{min-width:max(70px,22vw);flex:1 0 auto;gap:2px;flex-direction:column;padding:4px 6px 6px;font-size:11.5px;border-radius:12px}nav button svg{width:30px;height:30px}
-main,#mount,iframe{min-height:524px}
+main,#mount,iframe{min-height:462px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:790px){.edition .brand small{display:inline-flex;margin-left:1px;padding-left:8px;letter-spacing:0;font-size:0}.edition .brand small:before{content:'周选';font-size:11px}.edition nav button{min-width:22vw;max-width:142px}.edition nav{justify-content:center}}

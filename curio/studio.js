@@ -37,6 +37,11 @@ $('#error button').onclick=()=>location.reload();
 fetch('catalog.json',{cache:'no-cache'}).then(r=>r.json()).then(j=>{
  items=j.filter(t=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(t.slug)&&/^https:\/\//.test(t.url));
  if(!items.length)throw Error('empty');
+ const names=new URLSearchParams(location.search).get('show');
+ if(names){
+  const edition=[...new Set(names.split(','))].slice(0,4).map(s=>items.find(t=>t.slug===s)).filter(Boolean);
+  if(edition.length){items=edition;$('.brand small').textContent='本周精选　/　全部展品 ↗';$('.brand').setAttribute('aria-label','本周精选 · 回到全部展品');root.classList.add('edition')}
+ }
  items.forEach((t,k)=>{const b=document.createElement('button');b.title=t.title;b.onclick=()=>go(k);
  b.innerHTML='<svg aria-hidden="true" viewBox="0 0 36 36">'+(Object.hasOwn(drawings,t.icon)?drawings[t.icon]:drawings.star)+'</svg>';
  b.append(document.createTextNode(t.name));$('#list').append(b)});

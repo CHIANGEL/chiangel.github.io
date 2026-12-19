@@ -141,7 +141,7 @@ function view(c,w,h,d){
    let tx=tX-s*(txt.length*f+7);
    if((tx-ox)*s<-18||Math.abs(tx-ox)>w*.55)return;
    c.save();c.globalAlpha=clamp((open-.76)*5,0,1);c.lineCap='round';
-   path(c,[[ox,oy],[tx-s*10,tY],[tx,tY]],'#426b63c9',1);
+   path(c,[[ox,oy],[txt==='复位弹簧'?ox+(tx-ox)*.51:tx-s*10,tY],[tx,tY]],'#426b63c9',1);
    dot(c,ox,oy,4.2,'white');dot(c,ox,oy,2.7,'#ec6530');
    font(c,f,600);c.fillStyle='#294e47';c.textAlign=s>0?'right':'left';c.fillText(txt,tX,tY+4);c.restore()
   }
