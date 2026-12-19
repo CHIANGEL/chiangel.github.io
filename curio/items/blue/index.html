@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN" data-theme="honey"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>熊蜂球场</title>
+<link rel="stylesheet" href="../../item.css">
+<style>.btn:first-child:not(.chosen){color:var(--ink);background:var(--card);border-color:var(--line)}.btn.chosen:first-child{background:#ffce52;border-color:#e4b63b;color:#44310a}.btn.chosen:last-child{background:#2b629f;border-color:#2b629f;color:#fff}#compare{font-size:15px;min-height:25px;margin-top:18px;color:var(--sub)}#compare b{color:#165a99}#flight{cursor:pointer}.controls>.tag{margin-bottom:13px}.controls>.tag:before{display:none}.stage:before{background:radial-gradient(ellipse,#edd8ac45,transparent 70%)}@media(max-width:790px){#compare{font-size:13px;text-align:center;margin-top:12px}.controls>.tag{margin-bottom:8px}.controls{padding-top:7px}}</style>
+</head>
+<body><div class="room"><section class="guide"><div class="copy"><div class="tag">行为实验　/　2022</div>
+<h1>熊蜂记得<br>哪扇门？</h1><p class="hint">测试那天，两个房间的球都被收走了。</p></div>
+<div class="controls"><div class="tag">训练时，哪间房有球？</div><div class="buttons"><button class="btn chosen" aria-pressed="true" id="gold">黄房间 · 甲组</button><button class="btn" id="blue" aria-pressed="false">蓝房间 · 乙组</button></div>
+<p id="compare" aria-live="polite">蓝门只得了 <b>3</b> 票。换另一组试试。</p></div></section>
+<div class="stage"><canvas id="flight" aria-label="每次展示一组二十一只熊蜂的选择结果。点击切换组别"></canvas><div class="caption">每组 21 只 · 真实计数，路径为示意</div></div>
+</div><script src="../../item.js"></script><script src="blue.js"></script></body></html>

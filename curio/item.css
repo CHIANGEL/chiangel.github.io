@@ -1,0 +1,34 @@
+@import url("studio.css");
+html,body{height:100%;overflow:hidden}body{margin:auto;max-width:1920px}
+.room{display:grid;grid-template-columns:clamp(282px,28vw,405px) minmax(0,1fr);align-items:stretch;height:100%;padding-left:clamp(42px,6vw,118px);padding-right:clamp(20px,3vw,70px);gap:clamp(10px,2vw,42px)}
+.guide{align-self:center;z-index:1;padding:10px 0}
+.tag{font-weight:600;letter-spacing:.12em;color:var(--sub);font-size:13px;display:flex;align-items:center;gap:10px}
+.tag:before{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;background:var(--accent)}
+h1{font:800 clamp(34px,min(4.4vw,9.2vh),68px)/1.17 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:-.04em;margin:clamp(14px,3vh,38px) 0 16px}
+h1 em{font-style:normal;color:var(--action)}
+.hint{font-size:clamp(14px,1.3vw,18px);line-height:1.7;color:var(--sub)}
+.controls{margin-top:clamp(22px,5.4vh,55px);max-width:350px}
+.buttons{display:flex;gap:12px;flex-wrap:nowrap}
+.btn{height:48px;min-width:96px;padding:0 21px;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 2px 3px #142a2310;flex:1 1 auto}
+.btn:first-child,.btn.chosen{background:var(--action);border-color:var(--action);color:var(--reverse)}.btn:hover{transform:translateY(-2px);box-shadow:0 4px 10px #263f3718}.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:19px;height:19px}
+.slider{display:flex;align-items:center;gap:15px;font-size:14px;font-weight:600;margin-top:18px;white-space:nowrap;height:35px}
+output{font:600 13px ui-monospace,monospace;color:var(--sub);min-width:38px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;min-width:30px;background:transparent;flex:1;width:100%;height:32px;margin:0;cursor:pointer;accent-color:var(--action);--val:55%}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--action) var(--val),var(--line) var(--val))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--action);border-radius:100%;margin-top:-6.5px;box-shadow:0 0 0 3px var(--base)}
+.stage{position:relative;height:100%;min-width:0;min-height:0;overflow:hidden;isolation:isolate}
+.stage:before{position:absolute;content:'';inset:0;z-index:-1;background:radial-gradient(circle,var(--line) .85px,transparent 1px) center/21px 21px;mask-image:radial-gradient(ellipse at center,#000 46%,transparent 79%)}
+.stage canvas{width:100%;height:100%;display:block}
+.stage .caption{position:absolute;bottom:3.5%;left:50%;transform:translateX(-50%);font-size:12px;color:var(--sub);letter-spacing:.04em;display:flex;gap:8px;align-items:center;white-space:nowrap;pointer-events:none}
+.caption svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.reset{position:absolute;right:10px;bottom:2%;height:36px;width:36px;color:var(--sub);border:1px solid var(--line);background:var(--base)}
+@media(max-height:585px) and (min-width:791px){h1{font-size:min(4.6vw,46px)}.controls{margin-top:20px}.btn{height:44px}.guide .slider{margin-top:10px}}
+@media(max-width:790px){
+.room{display:flex;flex-direction:column;gap:0;padding:0 19px}.guide{display:contents}.copy{order:1;padding:clamp(12px,3.1vh,26px) 2px 2px}.tag{font-size:11px;gap:7px}.tag:before{height:6px;width:6px}
+h1{font-size:clamp(25px,min(7.2vw,5.7vh),37px);line-height:1.25;margin:8px 0 6px;letter-spacing:-.03em}h1 br{display:none}.hint{font-size:13px;line-height:1.5}
+.stage{order:2;flex:1 1 0;margin:0 -14px}.stage .caption{bottom:6px;font-size:11px}.stage .reset{bottom:3px;width:32px;height:32px;right:16px}.stage .reset svg{width:16px}
+.controls{order:3;width:100%;max-width:500px;align-self:center;margin:0;padding:16px 0 12px}
+.btn{height:44px;font-size:14px;padding:0 14px}.slider{margin-top:10px;font-size:13px;height:30px}
+}
+@media(max-width:790px) and (max-height:555px){.copy{padding-top:10px}.controls{padding:9px 0}.btn{height:40px}h1{font-size:24px;margin:6px 0 4px}.slider{margin-top:6px}}

@@ -1,0 +1,6 @@
+[
+  {"slug":"rail","name":"避震写字板","icon":"plate","title":"火车上的避震写字板","theme":"paper","credit":"英国专利申请 GB2239172A · 1991","note":"图 4 的滚珠、杯槽与四根复位弹簧。按原理重建，尺寸、颜色与动力学参数为演示设定，曲线不是实测数据。","url":"https://patents.google.com/patent/GB2239172A/en"},
+  {"slug":"blue","name":"熊蜂球场","icon":"bee","title":"熊蜂还记得球场吗？","theme":"honey","credit":"Do bumble bees play? · 2022","note":"实验三，图 10。每只蜂只计第一次选择。动画重排两组的原始计数，没有复现单只熊蜂的运动路径。","url":"https://doi.org/10.1016/j.anbehav.2022.08.013"},
+  {"slug":"orbits","name":"七星来信","icon":"orbit","title":"七星来信","theme":"night","credit":"SYSTEM Sounds · TRAPPIST-1","note":"由外向内的公转频率近似比为 2、3、4、6、9、15、24。轨道间距和时间经压缩，声音由这些比例合成。","url":"https://www.system-sounds.com/trappist-sounds/"},
+  {"slug":"drain","name":"雨伞下水道","icon":"rain","title":"给电车里的雨伞装一根下水管","theme":"mist","credit":"Mildred Colonna · 美国专利 US958096A · 1910","note":"依据图纸中 11 号排水管改绘的车厢剖面。水量、积水和车外景色是示意，专利没有说明实际装车情况。","url":"https://patents.google.com/patent/US958096"}
+]
