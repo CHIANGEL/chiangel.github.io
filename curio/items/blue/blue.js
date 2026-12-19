@@ -4,7 +4,7 @@ function choose(n){
  if(group===n){tw=lowMotion?1:0;return}
  previous=group;group=n;tw=lowMotion?1:0;
  ['#gold','#blue'].forEach((s,i)=>{$(s).classList.toggle('chosen',i===n);$(s).setAttribute('aria-pressed',String(i===n))});
- $('#compare').innerHTML=n?'黄门还是赢了。蓝门却多得了 <b>7</b> 票。':'蓝门只得了 <b>3</b> 票。换另一组试试。'
+ $('#compare').innerHTML=n?'蓝门从 <b>3</b> 票增到 <b>10</b> 票，多了 <b>7</b> 票。':'蓝门得了 <b>3</b> 票。换乙组，看蓝门多了几票。'
 }
 $('#gold').onclick=()=>choose(0);$('#blue').onclick=()=>choose(1);$('#flight').onclick=()=>choose(1-group);
 function bee(c,x,y,angle,f,scale=1){
@@ -22,14 +22,19 @@ function bee(c,x,y,angle,f,scale=1){
 }
 function hive(c,x,n,blue){
  c.save();c.translate(x,0);
- const rim=blue?'#1d456d':'#9b6126',mid=blue?'#2867a0':'#f6bc35',light=blue?'#b2d9ef':'#ffe89b';
+ const rim=blue?'#233787':'#9b6126',mid=blue?'#3b66d7':'#f6bc35',light=blue?'#bcd6ff':'#ffe89b';
  const portal=(y,w,h,fill)=>{c.beginPath();c.moveTo(-w/2,y+h);c.arc(0,y+w/2,w/2,Math.PI,tau);c.lineTo(w/2,y+h);c.closePath();c.fillStyle=fill;c.fill()};
  box(c,-111,190,234,14,7,'#3023191c');
  portal(24,201,168,rim);portal(18,201,167,mid);portal(28,178,154,light);portal(33,167,149,mid);
- portal(64,113,122,rim);portal(74,98,111,blue?'#122e4b':'#563419');
+ portal(64,113,122,rim);portal(74,98,111,blue?'#142755':'#563419');
  for(let k=0;k<9;k++){let t=Math.PI+Math.PI*(k+1)/10;dot(c,Math.cos(t)*73,119+Math.sin(t)*73,3.25,light)}
  box(c,-112,178,224,12,5,rim);box(c,-115,174,224,10,4,light);
- c.textAlign='center';font(c,52,800);c.fillStyle='#fff9e7';c.fillText(String(n),0,149);
+ c.textAlign='center';font(c,52,800);c.fillStyle='#fff9e7';c.fillText(String(n),0,146);
+ font(c,15,700);c.fillStyle='#fff';c.fillText(blue?'蓝门':'黄门',0,166);
+ if(blue===Boolean(group)){
+   box(c,-65,-5,130,34,17,daylight?'#283873':'#e4ebff');
+   font(c,17,600);c.fillStyle=daylight?'#fff':'#1b2b61';c.fillText('原来有球',0,18)
+ }
  c.restore()
 }
 function pos(i,state){
@@ -40,10 +45,10 @@ function pos(i,state){
 paint($('#flight'),(c,w,h,dt)=>{
  tw=Math.min(1,tw+dt*1.1);if(!lowMotion)clock+=dt;
  const s=Math.min(w/606,(h-35)/468);
- c.save();c.translate(w/2,(h-34)/2-219*s);c.scale(s,s);
- c.strokeStyle='#b297652c';c.lineWidth=1.3;
+ c.save();c.translate(w/2,(h-34)/2-214*s);c.scale(s,s);
+ c.strokeStyle='#8cabff38';c.lineWidth=1.3;
  for(let i=0;i<2;i++){c.beginPath();c.arc(i?155:-155,260,142,0,tau);c.stroke()}
- c.setLineDash([4,5]);path(c,[[0,65],[0,430]],'#ab946747',1.7);c.setLineDash([]);
+ c.setLineDash([4,5]);path(c,[[0,65],[0,430]],'#a1b6e76e',1.7);c.setLineDash([]);
  const now=group?10:3;hive(c,-155,now,true);hive(c,155,21-now,false);
  for(let i=0;i<21;i++){
   let [tx,ty]=pos(i,group),[sx,sy]=previous===group?[Math.sin(i)*110,495+i%4*17]:pos(i,previous);

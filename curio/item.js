@@ -14,3 +14,9 @@ function path(c,pts,color,wide,closed=false){c.beginPath();for(let [x,y] of pts)
 function dot(c,x,y,r,fill){c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=fill;c.fill()}
 function font(c,size,weight=600){c.font=weight+' '+size+'px "PingFang SC","Noto Sans CJK SC",sans-serif'}
 function box(c,x,y,w,h,r,fill){c.beginPath();c.roundRect(x,y,w,h,r);c.fillStyle=fill;c.fill()}
+
+let daylight=false;
+window.addEventListener('message',e=>{
+ if(e.source!==parent||e.data?.kind!=='curio:palette')return;
+ daylight=e.data.tone==='light';document.documentElement.dataset.tone=daylight?'light':'dark';
+});

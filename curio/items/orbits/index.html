@@ -1,19 +1,27 @@
-<!doctype html><html lang="zh-CN" data-theme="night"><head>
+<!doctype html><html lang="zh-CN" data-theme="midnight"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>七星来信</title>
-<link rel="stylesheet" href="../../item.css">
+<link rel="stylesheet" href="../../item.css?v=3">
 <style>
-#sky{touch-action:manipulation;cursor:pointer}.stage:before{display:none}#keys{display:flex;gap:6px;align-items:stretch;margin:14px 0 0}
-#keys button{color:var(--k);height:51px;border-radius:10px;font:600 17px/1.2 monospace;flex:1;background:#ffffff08;border:1px solid #bdccff30}
+#sky{touch-action:manipulation;cursor:pointer}.stage:before{display:none}#keys{display:flex;gap:6px;align-items:stretch;margin:5px 0 0}
+#keys button{flex-direction:column;gap:3px;color:var(--k);height:56px;border-radius:10px;font:600 17px/1.2 monospace;flex:1;background:#ffffff08;border:1px solid #bdccff30}
 #keys button:hover,#keys button.on{color:#122234;background:var(--k);box-shadow:0 0 20px #ffecca22}.controls{max-width:365px}.btn{padding:0 14px}
 @media(max-width:790px){#keys button{height:36px}#keys{margin-top:8px}.controls{padding-top:10px;max-width:495px}.caption{bottom:0}.slider{margin-top:6px}}
-</style></head><body>
+.keyLegend{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--sub);margin-top:14px}
+ #keys button:after{content:attr(data-count);font:500 12px ui-monospace,monospace;color:var(--sub)}
+ #keys button.on:after,#keys button:hover:after{color:#0b1439}
+ [data-tone=light] #keys button{background:var(--card);border-color:var(--line);color:var(--ink)}
+ [data-tone=light] #keys button.on,[data-tone=light] #keys button:hover{background:var(--k)}
+ @media(max-width:790px){#keys button{height:42px;font-size:14px;gap:1px}.keyLegend{margin-top:9px}#keys{margin-top:3px}}
+ @media(min-width:791px) and (max-height:520px){#keys button{height:44px}.keyLegend{margin-top:9px}}
+ </style></head><body>
 <div class="room"><section class="guide"><div class="copy">
 <div class="tag">声音装置　/　TRAPPIST-1</div><h1>七星来信</h1>
-<p class="hint">每颗行星过线，就敲响一个音。</p></div>
+<p class="hint">天文学家发现，七颗行星像在合奏。最外侧的行星绕恒星 <b>2 圈</b>，最内侧就绕了约 <b>24 圈</b>。这里每过一次线就响一个音。</p></div>
 <div class="controls">
-<div class="buttons"><button class="btn" id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span>听公转</span></button><button class="btn" id="score">听 12 秒组曲</button></div>
+<p class="tip">点「听公转」，听七种节奏叠在一起。</p><div class="buttons"><button class="btn" id="play" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8Z" fill="currentColor"/></svg><span>听公转</span></button><button class="btn" id="score">听 12 秒组曲</button></div>
+<div class="keyLegend"><span>外圈</span><span>同一段时间的圈数</span><span>内圈</span></div>
 <div id="keys" aria-label="弹奏七颗行星"><button id="k0">h</button><button id="k1">g</button><button id="k2">f</button><button id="k3">e</button><button id="k4">d</button><button id="k5">c</button><button id="k6">b</button></div>
 <label class="slider">速度<input id="speed" type="range" min="40" max="220" value="100" aria-label="公转速度"><output for="speed">1.0×</output></label>
 </div></section>
 <div class="stage"><canvas id="sky" aria-label="七颗行星的轨道，点击任一轨道弹奏"></canvas><div class="caption" id="soundTitle" aria-live="polite">点轨道，也能单独弹奏</div></div>
-</div><script src="../../item.js"></script><script src="orbits.js"></script></body></html>
+</div><script src="../../item.js?v=3"></script><script src="orbits.js?v=3"></script></body></html>

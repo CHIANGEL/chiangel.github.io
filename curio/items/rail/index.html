@@ -1,29 +1,30 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="paper">
+<html lang="zh-CN" data-theme="midnight">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>避震写字板</title>
-<link rel="stylesheet" href="../../item.css"><style>
+<link rel="stylesheet" href="../../item.css?v=3"><style>
 #model{cursor:grab;touch-action:none;user-select:none}#model:active{cursor:grabbing}
-#trace{height:72px;width:100%;display:block}.traces{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
+#trace{height:clamp(44px,9vh,72px);width:100%;display:block}.traces{margin-top:16px;border-top:1px solid var(--line);padding-top:10px}
 #still{position:absolute;bottom:2%;right:56px}
 #readout{font-weight:normal;font-size:12px;letter-spacing:.025em;color:var(--sub);display:flex;justify-content:space-between;align-items:center}
 #readout span{display:inline-flex;align-items:center;gap:6px}
-#readout span:before{content:"";width:14px;height:3px;background:#dc673e;border-radius:4px}#readout span+span:before{background:#1e786c}
+#readout span:before{content:"";width:14px;height:3px;background:var(--traceA);border-radius:4px}#readout span+span:before{background:var(--traceB)}
 #readout small{font-size:10px;color:var(--sub);letter-spacing:.04em}
 @media(max-width:790px){#trace{height:42px}.traces{margin-top:7px;padding-top:7px}.controls{padding-top:10px}.stage .caption{left:16px;transform:none;bottom:10px}#still{right:56px;bottom:3px}#readout{font-size:11px}}
 @media(max-width:790px) and (max-height:565px){#trace{height:32px}.traces{margin-top:4px;padding-top:4px}.copy{padding-top:8px}#readout{font-size:10px}.controls{padding:6px 0}}
+@media(min-width:791px) and (max-height:585px){.traces{margin-top:10px;padding-top:7px}}
 </style></head>
 <body>
 <div class="room">
 <section class="guide">
-<div class="copy"><div class="tag">发明专利　/　英国 · 1991</div>
+<div class="copy"><div class="tag">英国专利申请　/　1991</div>
 <h1>火车上的<br><em>避震写字板</em></h1>
-<p class="hint">车厢在晃，纸能慢半拍吗？</p></div>
+<p class="hint">列车一晃，字就写歪了。戴维斯把桌面架在<b>四颗滚珠</b>上，让它能相对车厢滑动，再靠弹簧回到正中。</p></div>
 <div class="controls">
-<div class="buttons">
+<p class="tip">让列车颠一下，看看哪条线晃得小。</p><div class="buttons">
 <button type="button" class="btn" id="layer" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 12 10-4 10 4-10 4zM8 2l4 3 4-3M8 22l4-3 4 3"/></svg><span>合起来</span></button>
-<button type="button" class="btn" id="bump"><svg viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>过道岔</button></div>
+<button type="button" class="btn" id="bump"><svg viewBox="0 0 24 24"><path d="M2 13h5l3-8 4 14 3-6h5"/></svg>颠一下</button></div>
 <label class="slider">颠簸<input type="range" min="0" max="100" value="55" id="jitter" aria-label="颠簸强度"><output for="jitter">55%</output></label>
-<div class="traces"><div id="readout"><span>车厢底座</span><span>活动桌面</span><small>模拟位移</small></div><canvas id="trace" aria-label="对比车厢底座与桌面的横向位移"></canvas></div>
+<div class="traces"><div id="readout"><span>车厢</span><span>纸面</span><small>横向晃动 · 模拟</small></div><canvas id="trace" aria-label="对比车厢底座与桌面的横向位移"></canvas></div>
 </div></section>
 <div class="stage">
 <canvas tabindex="0" id="model" aria-label="三维避震写字板，可拖动或用方向键旋转"></canvas>
@@ -32,4 +33,4 @@
 <button id="home" type="button" class="reset" aria-label="复位视角" title="复位视角"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg></button>
 </div>
 </div>
-<script src="../../item.js"></script><script src="rail.js"></script></body></html>
+<script src="../../item.js?v=3"></script><script src="rail.js?v=3"></script></body></html>

@@ -1,17 +1,17 @@
-<!doctype html><html lang="zh-CN" data-theme="mist"><head>
+<!doctype html><html lang="zh-CN" data-theme="midnight"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雨伞下水道</title>
-<link rel="stylesheet" href="../../item.css">
+<link rel="stylesheet" href="../../item.css?v=3">
 <style>
-.waterbar{height:8px;border-radius:9px;background:#c5d8dc;overflow:hidden;margin-top:8px}.waterbar div{width:6%;height:100%;background:#2d95bd}.level{display:flex;justify-content:space-between;margin-top:17px;font-size:13px;color:var(--sub)}#valve{min-width:128px}
+.waterbar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:8px}.waterbar div{width:6%;height:100%;background:var(--traceB)}.level{display:flex;justify-content:space-between;margin-top:17px;font-size:13px;color:var(--sub)}#valve{min-width:128px}
 @media(max-width:790px){.level{margin-top:6px;font-size:12px}.waterbar{height:5px}.controls{padding:11px 0 16px}}
 </style></head><body>
-<div class="room"><section class="guide"><div class="copy"><div class="tag">发明专利　/　美国 · 1910</div>
-<h1>电车上的<br><em>雨伞下水道</em></h1><p class="hint">人还没到站，雨水先下了车。</p></div>
-<div class="controls"><div class="buttons"><button id="valve" class="btn" aria-pressed="false">接上 11 号管</button><button id="shake" class="btn">抖抖伞</button></div>
+<div class="room"><section class="guide"><div class="copy"><div class="tag">美国专利　/　1910</div>
+<h1>电车上的<br><em>雨伞下水道</em></h1><p class="hint">湿伞进了电车，怎么让地板保持干爽？科洛纳在座位旁的伞筒底下接了一根<b>排水管</b>。图纸上，它的编号是 11。</p></div>
+<div class="controls"><p class="tip">先抖抖伞，再接上管子，看水位怎么变。</p><div class="buttons"><button id="valve" class="btn" aria-pressed="false">接上 11 号管</button><button id="shake" class="btn">抖抖伞</button></div>
 <label class="slider">伞有多湿<input type="range" min="0" max="100" value="55" id="rain"><output for="rain">55%</output></label>
 <div class="level"><span>伞筒水位</span><span id="flow">正在积水</span></div>
 <div class="waterbar"><div id="level"></div></div>
 </div></section>
 <div class="stage"><canvas id="street" aria-label="电车座位和雨伞筒剖面图。接通排水管，雨水就会排出车外。"></canvas>
-<div class="caption">11 号管 · 车厢剖面示意</div></div>
-</div><script src="../../item.js"></script><script src="drain.js"></script></body></html>
+<div class="caption">车厢剖面 · 伞筒下方是街面</div></div>
+</div><script src="../../item.js?v=3"></script><script src="drain.js?v=3"></script></body></html>

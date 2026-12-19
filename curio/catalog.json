@@ -1,6 +1,60 @@
 [
-  {"slug":"rail","name":"避震写字板","icon":"plate","title":"火车上的避震写字板","theme":"paper","credit":"英国专利申请 GB2239172A · 1991","note":"图 4 的滚珠、杯槽与四根复位弹簧。按原理重建，尺寸、颜色与动力学参数为演示设定，曲线不是实测数据。","url":"https://patents.google.com/patent/GB2239172A/en"},
-  {"slug":"blue","name":"熊蜂球场","icon":"bee","title":"熊蜂还记得球场吗？","theme":"honey","credit":"Do bumble bees play? · 2022","note":"实验三，图 10。每只蜂只计第一次选择。动画重排两组的原始计数，没有复现单只熊蜂的运动路径。","url":"https://doi.org/10.1016/j.anbehav.2022.08.013"},
-  {"slug":"orbits","name":"七星来信","icon":"orbit","title":"七星来信","theme":"night","credit":"SYSTEM Sounds · TRAPPIST-1","note":"由外向内的公转频率近似比为 2、3、4、6、9、15、24。轨道间距和时间经压缩，声音由这些比例合成。","url":"https://www.system-sounds.com/trappist-sounds/"},
-  {"slug":"drain","name":"雨伞下水道","icon":"rain","title":"给电车里的雨伞装一根下水管","theme":"mist","credit":"Mildred Colonna · 美国专利 US958096A · 1910","note":"依据图纸中 11 号排水管改绘的车厢剖面。水量、积水和车外景色是示意，专利没有说明实际装车情况。","url":"https://patents.google.com/patent/US958096"}
+  {
+    "slug": "rail",
+    "name": "避震写字板",
+    "icon": "plate",
+    "title": "火车上的避震写字板",
+    "theme": "midnight",
+    "credit": "英国专利申请 GB2239172A · 1991",
+    "note": "两项独立设计。模型取自英国申请图 4，尺寸、材质和减振曲线均为演示设定。",
+    "url": "https://patents.google.com/patent/GB2239172A/en",
+    "question": "车厢一晃，怎样才能写稳？",
+    "scene": "1904 年，一位美国发明人在专利里担心，旅客在行驶的火车上签名，字迹会变得很难辨认。他给手掌做了个小斜托。",
+    "idea": "1991 年公开的另一份英国专利，换了个思路。Andrew Davies 把桌子分成两层，四颗球在杯槽里滚动，让桌面能相对底座横移。四根弹簧负责把它拉回中间。",
+    "tryIt": "点「颠一下」，看车厢的黄线猛地跳起，桌面的蓝线怎样跟上、回稳。再拆开，找找四颗滚珠。",
+    "earlier": "1904 · 美国签字夹板专利",
+    "source2": "https://patents.google.com/patent/US774754A/en"
+  },
+  {
+    "slug": "blue",
+    "name": "熊蜂球场",
+    "icon": "bee",
+    "title": "熊蜂还记得球场吗？",
+    "theme": "midnight",
+    "credit": "Do bumble bees play? · 2022",
+    "note": "计数来自论文实验三、图 10。飞行路线为示意，不能据此断定某只熊蜂的感受。",
+    "url": "https://doi.org/10.1016/j.anbehav.2022.08.013",
+    "question": "没有食物奖励，熊蜂还想玩球吗？",
+    "scene": "研究人员观察到熊蜂会抱住木球，滚上一段，再松开。他们想知道，滚球本身会不会让熊蜂记住一个地方。",
+    "idea": "两组各 21 只。甲组只在黄房间遇到球，乙组只在蓝房间遇到球。测试时两边都空了，每只蜂最先进入哪一间，就给哪间记一票。",
+    "tryIt": "两组都是黄门赢。但当球原先在蓝屋里时，蓝门从 3 票变成了 10 票。看选择怎样变，比只看输赢更有意思。"
+  },
+  {
+    "slug": "orbits",
+    "name": "七星来信",
+    "icon": "orbit",
+    "title": "七星来信",
+    "theme": "midnight",
+    "credit": "SYSTEM Sounds · TRAPPIST-1",
+    "note": "灵感来自 SYSTEM Sounds。公转比为近似值，音色由程序合成，轨道间距与时间不按真实比例。",
+    "url": "https://www.system-sounds.com/trappist-sounds/",
+    "question": "一颗恒星，怎么带出七个节拍？",
+    "scene": "TRAPPIST-1 是一颗有七颗已知行星的恒星。最外侧的 h 绕两圈时，往里数的六颗大约各绕 3、4、6、9、15、24 圈。",
+    "idea": "我们把漫长的公转压缩成几十秒。行星越过正上方的白线就响一次。圆轨道上那颗小点越快，敲出来的节奏越密。",
+    "tryIt": "先单点最外侧的 h 和最内侧的 b，再点「听公转」。旁边的组曲把同一组音重新编成了六小段提示音。"
+  },
+  {
+    "slug": "drain",
+    "name": "雨伞下水道",
+    "icon": "rain",
+    "title": "电车上的雨伞下水道",
+    "theme": "midnight",
+    "credit": "Mildred Colonna · 美国专利 US958096A · 1910",
+    "note": "依据专利图改绘。断开对照、水量与排水速度为模拟，未核实这套装置是否实际装车。",
+    "url": "https://patents.google.com/patent/US958096",
+    "question": "伞上的水，为什么要跟你坐到终点？",
+    "scene": "雨天上有轨电车，湿伞靠在腿边会弄湿衣服，靠在座位边又会滴湿地板。1910 年，Mildred Colonna 给这摊水画了一条出路。",
+    "idea": "她把伞筒安在乘客座位旁边，在底部接了一根通往街面的管子。专利图上，这根管子的编号是 11。",
+    "tryIt": "拔掉管子，抖一抖伞，看水留在哪里。再接回去，沿着蓝色水流找到它下车的地方。"
+  }
 ]
