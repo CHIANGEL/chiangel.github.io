@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="midnight">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>最后一圈，怎么还没掉？</title>
+<link rel="stylesheet" href="../../item.css?v=3">
+<style>
+#scene{touch-action:none;cursor:ew-resize}
+#scene:focus-visible{outline:2px solid var(--action);outline-offset:-4px}
+.buttons{gap:8px}
+.btn{padding-inline:12px;min-width:0;white-space:nowrap}
+#reset{flex:0 0 46px}
+.slider{gap:10px;margin-top:12px}
+output{min-width:62px;font-size:14px;color:var(--ink)}
+.tip{min-height:3.1em;margin-bottom:8px;display:flex}
+.tip:before{flex:none}
+@media(max-width:790px){.tip{min-height:3.1em;display:block}.controls{padding-top:6px}.slider{margin-top:6px}}
+@media(max-height:440px){.tag{display:none}.copy{padding-top:3px}.room{overflow:auto}.stage{min-height:160px}.hint{font-size:12px}.controls{padding-bottom:3px}}
+</style>
+</head>
+<body>
+<main class="room">
+<section class="guide">
+<div class="copy"><div class="tag">高速摄影　/　慢放模拟 × 12</div>
+<h1>最后一圈，<br><em>怎么还没掉？</em></h1>
+<p class="hint">悉尼大学的研究者用高速相机追拍一根松手的彩虹弹簧。这里加一颗<b>蓝球</b>跟<b>金色底圈</b>比一比，谁先离开虚线？</p></div>
+<div class="controls">
+<p class="tip" role="status" id="tip">同时松手，盯住虚线。拖动时间条可以倒放。</p>
+<div class="buttons">
+<button class="btn" id="play">同时松手</button>
+<button class="btn" id="freeze">定格 0.25 秒</button>
+<button class="btn" id="reset" aria-label="回到起点" title="回到起点"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg></button>
+</div>
+<label class="slider">时间<input aria-label="慢放时间（毫秒）" type="range" id="time" min="0" max="350" step="1" value="0"><output id="clock" for="time">0 ms</output></label>
+</div>
+</section>
+<div class="stage"><canvas id="scene" tabindex="0" aria-label="彩虹弹簧和蓝球同时释放。点按可播放或暂停，左右拖动或用方向键改变时间。"></canvas></div>
+</main>
+<script src="../../item.js?v=3"></script><script src="slinky.js"></script>
+</body></html>
