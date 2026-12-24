@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="midnight">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一孔变三字</title>
+<link rel="stylesheet" href="../../item.css?v=3">
+<style>
+body{overflow:auto}main{position:relative;height:100%;min-height:410px;max-width:1500px;margin:auto}
+@media(min-width:700px){main{min-height:320px}}
+canvas{display:block;width:100%;height:100%}
+main button{position:absolute;border-radius:10px;background:transparent}
+main button:focus-visible{outline:3px solid var(--action);outline-offset:-3px}
+main button:hover{background:#7796ff14}
+main button:active{background:#7796ff32}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+</style>
+<main>
+<h1 class="sr">一孔变三字</h1>
+<p class="sr">电传机每列只有五个孔位，字母和数字得合用。试着给第一列补一个孔。</p>
+<canvas aria-hidden="true"></canvas>
+<button id="hole"></button><button id="a"></button><button id="b"></button><button id="c"></button>
+<button id="nextTape"> </button><button id="home"> </button>
+<p class="sr" role="status"></p>
+</main>
+<script src="../../item.js?v=3"></script>
+<script>
+(()=>{
+const el=$('canvas'),ctx=el.getContext('2d'),keys=[...document.querySelectorAll('main button')];
+const bits=['01101','11101','11001','10000','01010','00001','10101','11100','01100','00011'];
+const letters='PQWERTYUIO',rolls=['292','363','697','090','596','583','083'];
+let roll=0,nums=[2,9,2],alpha=false,seen=false,start=-1000,hit=-1,raf=0;
+const result=()=>nums.map(n=>alpha?letters[n]:n).join('');
+function press(i){
+ if(i===0){alpha=!alpha;seen=true}
+ else if(i<=3)nums[i-1]=(nums[i-1]+1)%10;
+ else{roll=i===4?(roll+1)%rolls.length:0;nums=Array.from(rolls[roll],Number);alpha=false;seen=false}
+ hit=i;start=performance.now();$('p[role]').textContent=(alpha?'字母挡 ':'数字挡 ')+result().split('').join(' ');
+ draw(start)
+}
+keys.forEach((k,i)=>k.onclick=()=>press(i));
+function draw(now){
+ cancelAnimationFrame(raf);
+ const w=el.clientWidth,h=el.clientHeight,d=Math.min(3,window.devicePixelRatio||1),wide=w>=700;
+ if(!w||!h)return;
+ if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}
+ const c=ctx;c.setTransform(d,0,0,d,0,0);
+ const style=getComputedStyle(document.documentElement),col=n=>style.getPropertyValue('--'+n).trim();
+ const ink=col('ink'),sub=col('sub'),blue=col('action'),gold=col('accent'),base=col('base'),card=col('card');
+ const age=lowMotion?1000:now-start;
+ const R=(x,y,b,t,r,f)=>box(c,x,y,b,t,r,f),D=(x,y,r,f)=>dot(c,x,y,r,f);
+ function T(s,x,y,size,color=ink,weight=600,align='center',mono=false){
+  c.font=weight+' '+size+'px '+(mono?'"DejaVu Sans Mono","Courier New",monospace':'"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif');
+  c.fillStyle=color;c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y)
+ }
+ function target(i,label,x,y,b,t){
+  const k=keys[i],m=c.getTransform(),ww=Math.max(44,b*m.a/d),hh=Math.max(44,t*m.d/d);
+  Object.assign(k.style,{left:((m.e+x*m.a)/d-ww/2)+'px',top:((m.f+y*m.d)/d-hh/2)+'px',width:ww+'px',height:hh+'px'});
+  k.setAttribute('aria-label',label)
+ }
+ R(0,0,w,h,0,base);
+ const s=wide?Math.min(w/800,h/350,1.95):Math.min(w/360,h/486,1.7);
+ const gap=wide?0:Math.min(48,Math.max(0,(h/s-486)/3));
+ c.scale(s,s);c.translate((w/s-(wide?800:360))/2,(h/s-(wide?350:486+2*gap))/2);
+ c.save();c.translate(wide?30:22,wide?52:18);
+ D(4,7,4,gold);T('电传实验室   /   ITA2',17,7,12,sub,600,'left');
+ T('一孔变三字',-1,wide?55:42,wide?39:29,ink,700,'left');
+ T('电传机每列只有五个孔位。',0,wide?102:76,15,col('body'),500,'left');
+ T('字母和数字得合用，怎么分？',0,wide?126:97,15,col('body'),500,'left');
+ const foot=wide?171:380+2*gap;
+ T(!seen?'戳红圈，看看三个数会变成什么。':alpha?'首列换到字母挡。点右边任一列改字。':'换回数字挡了。点右边任一列改数。',0,foot,14,blue,700,'left');
+ const size=wide?136:151;
+ for(let j=0;j<2;j++){
+  const x=(size+12)*j,y=foot+22,label=j?'复原':'换卷纸带';
+  R(x,y,size,46,13,j?card:col('primary'));T(label,x+size/2,y+23,15,j?ink:'#fff');target(4+j,label,x+size/2,y+23,size,46)
+ }
+ c.restore();
+ c.translate(wide?348:0,wide?9:124+gap);if(wide)c.scale(1.22,1.22);
+ const X=i=>66+i*76;
+ for(let x=12;x<360;x+=14)for(let y=1;y<270;y+=14)D(x,y,.85,col('point'));
+ T('换挡',66,13,13,gold);T('电 文   →',218,13,13,sub);
+ c.save();c.shadowColor='#020b2540';c.shadowBlur=12*s;c.shadowOffsetY=5*s;
+ const paper=c.createLinearGradient(0,30,0,174);
+ paper.addColorStop(0,'#ffedb9');paper.addColorStop(.55,'#ffda88');paper.addColorStop(1,'#efb95d');
+ R(13,30,334,144,4,paper);c.restore();
+ for(let y=36;y<174;y+=12){D(13,y,3,base);D(347,y,3,base)}
+ R(28,30,76,144,0,'#fe8b352e');
+ for(let i=0;i<3;i++)for(let y=34;y<174;y+=7)R(104+76*i,y,1,3,0,'#784c244d');
+ const codes=[alpha?'11111':'11011',...nums.map(n=>bits[n])];
+ for(let i=0;i<4;i++){
+  const x=X(i),active=hit===0||hit===i||hit>3;
+  for(let j=0;j<5;j++){
+   const y=48+27*j;
+   if(codes[i][j]==='1'){D(x,y+1,9,'#fff3c9');D(x,y,9,'#12203c')}
+   else D(x,y,2.1,'#aa722e');
+  }
+  if(!i){
+   D(x,102,16,'#cd3727');D(x,102,12,alpha?'#12203c':'#fff4c9');
+   R(x-6,100.5,12,3,1,alpha?'#fff':'#cd3727');if(!alpha)R(x-1.5,96,3,12,1,'#cd3727');
+   if(alpha&&age<440&&hit===0){
+    const k=age/440;c.save();c.globalAlpha=1-k*k;D(x+36*k,102-60*k+155*k*k,10,'#fff3c6');c.restore()
+   }
+  }
+  const t=Math.max(0,Math.min(1,(age-65*i)/180));
+  R(x-32,187,64,70,11,card);
+  if(!i){
+   T(alpha?'字母':'数字',x,212,17,gold);T(alpha?'补回':'打孔',x,237,12,sub);
+   target(i,alpha?'补回纸片，切到数字挡':'打孔，切到字母挡',x,144,74,226)
+  }else{
+   if(active&&age<420&&t<1)R(x-31,188,62,68,10,col('glow'));
+   const bounce=active?Math.sin(t*Math.PI):0;
+   T(result()[i-1],x,220-7*bounce,45,alpha?gold:ink,700,'center',true);
+   T('＋',x+22,245,12,blue);
+   target(i,'第'+i+'位 '+result()[i-1]+'，点按换下一个',x,144,74,226)
+  }
+ }
+ if(age<450)raf=requestAnimationFrame(draw)
+}
+new ResizeObserver(()=>draw(performance.now())).observe(el);
+new MutationObserver(()=>draw(performance.now())).observe(document.documentElement,{attributes:true,attributeFilter:['data-tone']});
+press(5);hit=-1;start=-1000;draw(performance.now())
+})();
+</script>
+</html>
