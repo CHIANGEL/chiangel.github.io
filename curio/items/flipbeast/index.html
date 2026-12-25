@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="midnight">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先翻狮子的哪一半？</title>
+<link rel="stylesheet" href="../../item.css?v=3">
+<style>
+body{overflow:auto}
+main{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,2vh,20px);height:100%;min-height:412px;text-align:center;padding:8px}
+h1{font-size:clamp(23px,4.6vh,43px);margin:0 0 5px;line-height:1.2}
+b{font-weight:500;color:var(--action)}p{color:var(--body);font-size:clamp(13px,2.2vh,18px)}
+#book{flex:none;width:min(94vw,max(270px,68vh),760px);position:relative;border-radius:16px;overflow:hidden;box-shadow:0 5px 0 #849cc2,0 15px 32px #020b2626}
+canvas{display:block;width:100%;aspect-ratio:5/4}
+#book button{position:absolute;right:0;width:100%;height:50%;border-radius:0;justify-content:end;padding-right:3%;touch-action:manipulation;transition:none;transform:none;outline-offset:-4px}
+#up{top:0}#down{bottom:0}
+span{border-radius:12px;background:#233963;color:white;writing-mode:vertical-rl;letter-spacing:2px;padding:7px 4px;font-size:clamp(13px,2vh,18px);line-height:1.2}
+#book button:hover span,#book button:active span{background:#495dda}
+#book button:focus-visible{outline-color:#4c52e2}
+footer{display:flex;align-items:center;gap:12px;margin-top:6px}
+footer button{min-height:44px;padding:0 15px;border:1px solid var(--line);color:var(--action)}
+strong{color:var(--accent);font-size:clamp(18px,3vh,27px)}
+small{color:var(--sub);font:14px monospace}
+@media(min-width:690px) and (min-aspect-ratio:13/10){
+main{display:grid;grid-template-columns:39% 56%;grid-template-rows:1fr 1fr;min-height:310px;max-width:1450px;margin:auto}
+#book{grid-column:2;grid-row:1/3;width:min(100%,105vh);justify-self:center}
+header{align-self:end}footer{align-self:start;justify-content:center}
+h1{font-size:clamp(22px,3vw,44px)}p{font-size:clamp(14px,1.45vw,20px)}
+}
+header:after,footer:after{display:none}header{height:auto;display:block;padding:0;border:none;background:none}
+footer{height:auto;padding:0;background:none;border:none}
+</style>
+<main>
+<header><h1>先翻狮子的哪一半？</h1>
+<p>老翻页书把一头狮子分在两张纸上。<br><b>点一下狮头，看谁还踩着那双爪子。</b></p></header>
+<div id="book"><canvas width="1000" height="800" aria-hidden="true"></canvas>
+<button id="up" aria-label="翻上半页"><span>翻头</span></button>
+<button id="down" aria-label="翻下半页"><span>翻脚</span></button></div>
+<footer><strong aria-live="polite"></strong><small></small><button id="reset">复原</button></footer>
+</main>
+<script src="../../item.js?v=3"></script>
+<script>
+(()=>{
+const c=$('canvas').getContext('2d'), ink='#182d54',gold='#ffb941',cream='#fff5d8',rust='#e46c34',blue='#5289d7',pink='#ff7978',red='#bd405e';
+function draw(d,f,w=4,s=ink){
+ const p=new Path2D(d);
+ if(f){c.fillStyle=f;c.fill(p)}
+ if(w){c.strokeStyle=s;c.lineWidth=w;c.stroke(p)}
+}
+function oval(x,y,a,b,f,w=0){
+ c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=f;c.fill();
+ if(w){c.strokeStyle=ink;c.lineWidth=w;c.stroke()}
+}
+function mirror(fn){c.save();fn();c.scale(-1,1);fn();c.restore()}
+function eye(x,y,r){
+ oval(x,y,r,r*1.12,cream,4);oval(x-2,y+2,r*.64,r*.78,ink);oval(x-5,y-3,3,3,'white')
+}
+function lion(){
+ draw('M62 8 Q66 -40 129 -43 Q178 -45 151 -87',null,12);
+ draw('M62 8 Q66 -40 129 -43 Q178 -45 151 -87',null,5,gold);
+ draw('M149 -77 Q115 -91 140 -130 Q174 -96 149 -77Z',rust);
+ oval(0,-81,99,99,rust,5)
+ for(let j=0;j<24;j++){
+ c.save();c.translate(0,-81);c.rotate(j*tau/24)
+ draw('M-8 -74 L0 -93 L8 -74 Q0 -63 -8 -74',j%2?gold:ink,0);c.restore()
+ }
+ mirror(()=>{oval(48,-128,19,20,gold,4);oval(48,-128,10,11,rust)})
+ draw('M-53 -102 Q-51 -146 0 -141 Q51 -146 53 -102 L64 -64 Q43 -18 0 -12 Q-43 -18 -64 -64Z',gold)
+ mirror(()=>{
+ eye(28,-99,13)
+ draw('M15 -120 Q28 -129 40 -119',null,6)
+ oval(44,-74,11,6,rust)
+ })
+ oval(0,-48,18,16,ink);oval(0,-41,11,7,pink)
+ mirror(()=>oval(17,-63,23,18,cream,3))
+ draw('M-16 -81 Q0 -88 16 -81 Q10 -64 0 -64 Q-10 -64 -16 -81',ink)
+ mirror(()=>{for(let i=0;i<3;i++){oval(14+i*6,-63+i%2*5,1.8,1.8,ink);draw('M34 '+(-67+i*6)+' l38 '+(-9+i*10),null,2)}})
+}
+function eagle(){
+ mirror(()=>{
+ draw('M40 7 Q36 -74 87 -92 Q145 -108 180 -162 Q185 -112 152 -88 L182 -98 Q173 -60 141 -51 L168 -53 Q148 -11 72 0Z',blue)
+ draw('M61 -12 Q67 -65 120 -79 L98 -55 L133 -61 L95 -32 L119 -35 Q96 -15 61 -12',ink)
+ draw('M86 -74 Q130 -88 155 -120 M124 -57 L155 -75 M126 -33 L143 -40',null,3,cream)
+ })
+ draw('M-72 5 L-44 -79 Q-62 -149 13 -157 L0 -145 L38 -148 L22 -135 Q66 -136 49 -66 L72 5',cream)
+ mirror(()=>{
+ eye(25,-88,15)
+ draw('M8 -100 Q44 -104 55 -122 Q58 -100 13 -93Z',ink)
+ draw('M28 -53 L40 -40 L45 -55 M24 -30 L35 -18 L40 -28',null,3,blue)
+ })
+ draw('M-22 -65 Q0 -105 24 -65 L3 -31 Q6 -56 -22 -65Z',gold)
+}
+function octo(){
+ draw('M-72 5 C-72 -44 -110 -76 -83 -133 C-60 -189 60 -189 83 -133 C110 -76 72 -44 72 5',pink)
+ mirror(()=>{
+ for(let i=0;i<3;i++)oval(42+i*13,-144+i*15,6-i,5-i,cream)
+ eye(36,-86,24);oval(56,-53,14,6,red)
+ draw('M35 -122 l13 5',null,4)
+ })
+ oval(0,-48,17,18,red,4);oval(0,-48,8,9,ink)
+}
+function paws(){
+ mirror(()=>{
+ draw('M72 -6 C143 15 97 95 120 115 Q163 148 116 150 L53 149 L0 119 L0 -6',gold)
+ draw('M61 115 Q65 83 97 90 M112 130 L112 149 M128 133 L128 146',null,4)
+ })
+ oval(0,54,53,69,cream)
+ mirror(()=>{
+ draw('M22 43 L15 121 Q-5 128 8 155 Q15 169 77 160 Q94 150 72 126 L70 47',gold)
+ draw('M30 142 L30 159 M49 142 L49 161 M26 124 Q39 117 56 124',null,4)
+ })
+ draw('M-73 1 Q0 64 73 1',rust)
+ draw('M-12 29 L0 42 L12 29 L0 17Z',cream,3)
+}
+function claws(){
+ draw('M-72 -4 Q-85 65 -25 102 L-42 152 L42 152 L25 102 Q85 65 72 -4',blue)
+ mirror(()=>{
+ draw('M15 136 L15 103 M7 26 L19 38 L30 26 M30 52 L40 60 L48 48',null,4,cream)
+ draw('M31 81 L67 81 L64 118 Q110 114 110 155 Q98 141 80 144 Q76 158 63 166 Q66 142 49 141 Q24 143 19 158 Q9 130 35 119Z',gold)
+ draw('M36 98 H62 M37 109 H61',null,3)
+ })
+}
+function arms(){
+ mirror(()=>{
+ for(let j=0;j<4;j++){
+ c.save();c.translate(0,j*29);c.scale(1-j*.21,1)
+ let d='M'+(62-j*20)+' -2 C100 64 165 95 173 40 C181 -8 129 10 149 31';
+ draw(d,null,29);draw(d,null,21,j%2?pink:red)
+ for(let i=0;i<4;i++)oval(105+i*14,49+Math.sin(i)*10,3,3,cream)
+ c.restore()
+ }
+ })
+ draw('M-71 -6 Q-72 64 0 95 Q72 64 71 -6',pink,0)
+ draw('M-22 45 Q0 59 22 45',null,4,red)
+}
+const faces=[[lion,eagle,octo],[paws,claws,arms]],names=['狮子','狮头鹰','八爪狮','狮鹫','鹰','深海飞鹰','狮爪章鱼','鹰爪章鱼','章鱼'];
+let state=[0,0],seen=new Set(),turns=[null,null],pending=0;
+function half(i,n,scale){
+ c.save();c.translate(0,i?200:0);c.scale(1,scale);c.translate(0,i?-200:0)
+ c.beginPath();c.rect(0,i?0:-200,500,200);c.clip();
+ c.fillStyle=daylight?'#d5e5ff':'#e4eeff';c.fillRect(0,-200,500,400)
+ c.translate(223,0)
+ oval(0,0,181,182,['#ffd983','#a8ccfd','#ffbbb8'][n])
+ for(let j=0;j<24;j++){
+ c.save();c.rotate(j*tau/24);draw('M-5 -166 L0 -178 L5 -166 L0 -154Z',cream,0);c.restore()
+ }
+ if(i)oval(0,154,134,14,'#182d5430')
+ faces[i][n]()
+ c.restore()
+}
+function frame(t){
+ pending=0;c.setTransform(2,0,0,2,0,400);c.lineCap=c.lineJoin='round'
+ for(let i=0;i<2;i++){
+ half(i,state[i],1)
+ const a=turns[i]
+ if(a){
+ const u=clamp((t-a.t)/320,0,1)
+ if(u<1){
+ const s=Math.cos(u*Math.PI/2)
+ half(i,a.old,s)
+ c.fillStyle='rgba(12,26,66,'+(.38*u)+')';c.fillRect(0,i?200-200*s:-200,500,200*s)
+ if(!pending)pending=requestAnimationFrame(frame)
+ }else turns[i]=null
+ }
+ }
+ draw('M0 0 H500',null,3,'#15294977')
+ for(let x=10;x<500;x+=18)draw('M'+x+' 0h7',null,2,'#ffffffc0')
+}
+function update(){
+ const id=3*state[0]+state[1];seen.add(id)
+ $('b').textContent=seen.size===9?'九种凑齐了！哪只最不该会飞？':id===0?'点一下狮头，看谁还踩着那双爪子。':id===3?'鹰头还踩着狮爪。再翻脚试试。':id===4?'这回全是鹰了。再翻头，谁来了？':id===1?'先换脚，狮子就长出了鹰爪。':'两半各有三张，试着拼齐九种。'
+ $('strong').textContent=names[id];$('small').textContent=seen.size+' / 9'
+ $('#up').setAttribute('aria-label','翻头，当前是'+['狮子','鹰','章鱼'][state[0]])
+ $('#down').setAttribute('aria-label','翻脚，当前是'+['狮爪','鹰爪','章鱼腕'][state[1]])
+ if(!pending)pending=requestAnimationFrame(frame)
+}
+;['#up','#down'].forEach((id,i)=>$(id).onclick=()=>{
+ if(!lowMotion)turns[i]={old:state[i],t:performance.now()}
+ state[i]=(state[i]+1)%3;update()
+})
+$('#reset').onclick=()=>{turns=[null,null];state=[0,0];seen.clear();update()}
+window.addEventListener('message',e=>{if(e.source===parent&&e.data?.kind==='curio:palette')update()})
+update()
+})()
+</script>
+</html>

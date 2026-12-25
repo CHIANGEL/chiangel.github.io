@@ -1,5 +1,19 @@
 [
   {
+    "slug": "flipbeast",
+    "name": "半只狮子",
+    "title": "先翻狮子的哪一半？",
+    "icon": "plate",
+    "theme": "midnight",
+    "question": "一本书里，狮子变成鹰要翻几次？",
+    "scene": "早年的儿童翻页书《Metamorphosis》把狮子画在两片朝中间折的纸上。孩子要把它变成鹰，手里得先捏起一片。",
+    "idea": "只掀上片，鹰的头和翅膀已经露出来，底下却还是狮爪。两次翻动之间，正好站着一头神话里的狮鹫。",
+    "tryIt": "复原，先翻脚，看看倒着读会遇到谁。这里还混进来一只章鱼，能把九种模样找齐吗？",
+    "credit": "宾州州立大学图书馆 · Metamorphosis",
+    "note": "取自旧书的折页巧思。图形重新设计，章鱼、循环翻页和混搭绰号是新加的。",
+    "url": "https://digital.libraries.psu.edu/digital/collection/flapbooks/id/75"
+  },
+  {
     "slug": "punch",
     "name": "一孔变三字",
     "title": "一孔变三字",
