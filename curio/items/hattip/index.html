@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="midnight">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>先生，您的帽子慢了一拍</title>
+<link rel="stylesheet" href="../../item.css?v=3">
+<style>
+#actor,#hold{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#actor{cursor:grab}#actor:active{cursor:grabbing}
+.buttons{gap:7px}.btn{min-width:0;padding:0 12px}.btn[aria-pressed=true]{border-color:var(--action);color:var(--action)}
+#reset{flex:0 0 46px;font-size:22px}
+.tip{min-height:3.2em}.room{overflow:auto}
+@media(max-width:790px){.tip{min-height:1.6em}.controls{padding-top:4px}.stage{min-height:172px}.btn{padding:0 8px}}
+@media(max-height:470px){.tag{display:none}.copy{padding-top:3px}h1{margin:4px 0;font-size:23px}.hint{font-size:12px}.controls{padding-bottom:4px}}
+@media(max-height:380px) and (min-width:560px){.room{display:grid;grid-template-columns:270px 1fr;padding:0 10px}.guide{display:block}.tip{min-height:3.2em}.stage{margin:0}.btn{font-size:12px}}
+</style></head>
+<body>
+<main class="room">
+<section class="guide">
+<div class="copy"><div class="tag">1896　/　发条礼帽</div>
+<h1>人鞠躬，<br><em>帽子呢？</em></h1>
+<p class="hint">遇见熟人，腾不出手脱帽怎么办？博伊尔给礼帽装了发条，想让它自己行礼。</p></div>
+<div class="controls">
+<p class="tip" role="status" id="tip">按住红鼻子，等一等。松手盯住红羽毛！</p>
+<div class="buttons">
+<button class="btn" id="hold">按住鞠躬</button>
+<button class="btn" id="inside" aria-pressed="false">透视帽子</button>
+<button class="btn" id="reset" aria-label="复原" title="复原">↺</button>
+</div></div></section>
+<div class="stage"><canvas id="actor" aria-label="按住画面让先生低头，松手让帽子行礼。也可用鞠躬按钮。"></canvas></div>
+</main>
+<script src="../../item.js?v=3"></script>
+<script>
+"use strict";
+const hold=$('#hold'),actor=$('#actor'),inside=$('#inside'),tip=$('#tip'),intro=tip.textContent;
+let phase='ready',t=0,cut=false,owner=null,rounds=0;
+function cue(msg,label){tip.textContent=msg;hold.textContent=label}
+function press(id){
+ if(owner!==null)return;
+ owner=id;
+ if(phase==='ready'){phase='bow';t=0;cue('重锤往前摆了……','松手起身')}
+ else if(phase==='fly')cue('抓住了！松手让它继续。','松手继续')
+}
+function release(id){
+ if(id!==owner)return;
+ owner=null;
+ if(phase==='fly')cue('让开挡销，发条带着帽子转一圈。','按住定格')
+}
+for(const el of [actor,hold]){
+ el.oncontextmenu=e=>e.preventDefault();
+ el.onpointerdown=e=>{if(e.button!==0||owner!==null)return;el.setPointerCapture(e.pointerId);press(e.pointerId)};
+ el.onpointerup=el.onpointercancel=el.onlostpointercapture=e=>release(e.pointerId);
+}
+hold.onkeydown=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)press('key')}};
+hold.onkeyup=e=>{if([' ','Enter'].includes(e.key)){e.preventDefault();release('key')}};
+hold.onclick=e=>{if(!e.detail&&owner===null&&phase==='ready'){press('tap');release('tap')}};
+window.addEventListener('blur',()=>release(owner));
+inside.onclick=()=>{cut=!cut;inside.setAttribute('aria-pressed',String(cut));inside.textContent=cut?'合上帽子':'透视帽子';
+ if(phase==='ready')cue(cut?'按住，看金臂从上销滑到下销。':intro,'按住鞠躬')};
+$('#reset').onclick=()=>{owner=null;phase='ready';t=rounds=0;cut=false;inside.textContent='透视帽子';inside.setAttribute('aria-pressed','false');cue(intro,'按住鞠躬')};
+const ease=x=>(1-Math.cos(Math.PI*clamp(x,0,1)))/2;
+function step(d){
+ if(phase==='bow'){
+  t=Math.min(1,t+d/.38);
+  if(t===1){phase='wait';t=0;cue('下销挡住了抬臂。松手才放行。','松手起身')}
+ }else if(phase==='wait'){
+  t+=d;if(owner===null&&t>.16){phase='up';t=0;cue('人先站直，挡销才让路。','起身中')}
+ }else if(phase==='up'){
+  t+=d/.36;if(t>=1){phase='fly';t=0;cue(owner===null?'再按住定格，找找帽背藏了什么。':'松手继续。','按住定格')}
+ }else if(phase==='fly'&&owner===null){
+  t+=d/(lowMotion?3.8:cut?3:2.15);
+  if(t>=1){phase='ready';t=0;rounds++;cue(cut?'金臂又被上销拦住了。再来一次？':'帽子晚到一拍！透视看看谁拦住了它。','按住鞠躬')}
+ }
+ const b=phase==='bow'?ease(t):phase==='wait'?1:phase==='up'?1-ease(t):0;
+ const f=phase==='fly'?t:0;
+ return {b,f,lift:108*(ease(f/.28)-Math.pow(clamp((f-.79)/.18,0,1),2)),turn:tau*ease((f-.23)/.59),
+ arm:phase==='bow'?ease((t-.55)/.45):phase==='wait'||phase==='up'?1:0}
+}
+paint(actor,(c,w,h,d,clock)=>{
+ const {b,f,lift,turn,arm}=step(d),s=Math.min(w/426,h/490);
+ c.save();c.translate(w/2-20*s,h/2+44*s);c.scale(s,s);
+ c.lineJoin=c.lineCap='round';
+ const ink='#101833',white='#fff4da',gold='#ffce60',red='#ff5155',blue='#4764ef',ice='#abd9ff',skin='#ffbd84',rust='#df774e';
+ function shape(p,col,edge,width=2){const a=new Path2D(p);if(col){c.fillStyle=col;c.fill(a)}if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke(a)}}
+ function stroke(p,col,width=2){shape(p,null,col,width)}
+ function oval(x,y,a,b,col,edge,width=2){c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=col;c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke()}}
+ function sparkle(x,y,r){c.save();c.translate(x,y);c.scale(r,r);shape('M0 -1 Q0 0 .7 0 Q0 0 0 1 Q0 0 -.7 0 Q0 0 0 -1',daylight?'#8559ca':gold);c.restore()}
+ const trim=daylight?'#4464ce':'#97bcff';
+ oval(16,-25,179,179,daylight?'#dce8ff':'#182b53');
+ oval(16,-25,170,170,'transparent',daylight?'#b0c8f6':'#314976',1);
+ for(const [x,y,r] of [[-120,-144,11],[142,-81,14],[-136,42,7],[174,40,8],[-65,-208,6]])sparkle(x,y,r);
+ // Tailcoat and starched collar
+ shape('M-124 184 Q-119 141 -52 128 L-32 95 L28 101 L50 134 Q98 146 110 184Z',ink,trim);
+ shape('M-52 107 L37 118 L59 184 H-13Z',white);
+ shape('M-46 109 L15 184 H-18 L-77 151 L-54 146 L-72 136Z',blue);
+ shape('M42 121 L78 147 L64 150 L81 154 L59 184Z','#2c47af');
+ for(let y of [165,178])dot(c,39,y,3,ink);
+ shape('M25 143 Q-14 116 -10 140 L-7 156 Q-5 163 25 150 Q56 165 56 153 L54 135 Q52 126 25 143',red,ink);
+ oval(25,146,10,9,'#ba294c',ink);
+ c.save();c.translate(0,117);c.rotate(.52*b);c.translate(0,-117);
+ // Profile
+ shape('M-38 105 L-45 69 Q-78 48 -60 -5 Q-20 -42 51 -3 L62 35 L56 69 Q80 121 29 119 L-7 106 L-19 121Z',skin,ink,3);
+ shape('M-34 105 L-39 71 Q-19 101 28 119 L-7 106 L-19 121Z',rust);
+ shape('M-54 92 Q-92 65 -72 20 Q-80 -35 -12 -32 Q37 -40 55 8 Q8 -7 -10 22 L-19 57 L-46 55Z',ink,trim);
+ stroke('M-60 36 Q-53 5 -22 8 M-65 24 Q-55 1 -36 0','#344785',4);
+ oval(-35,53,17,19,skin,ink);stroke('M-43 52 Q-34 41 -29 55 L-36 59',rust,4);
+ oval(12,64,15,10,'#ff906b');
+ stroke('M10 15 Q26 3 43 15',ink,6);
+ if(b>.45)stroke('M22 35 Q31 42 41 34',ink,4);
+ else {oval(32,33,10,12,white);oval(36,33,5,8,ink);dot(c,37,30,2,white)}
+ stroke('M9 36 Q-1 122 39 136','#b77932',2);
+ oval(31,34,22,22,'#fff8e226',ink,4);oval(31,34,22,22,'transparent',gold,2);
+ stroke('M17 30 L23 23',white,3);
+ stroke('M38 93 Q49 99 54 92',ink,3);
+ shape('M53 72 C34 53 12 99 -3 74 Q-1 103 53 80 Q103 104 105 65 Q92 88 70 71 Q60 65 53 72',ink);
+ oval(72,54,20,18,red,ink,3);oval(78,47,6,3,'#ffc4ab');
+ if(phase==='ready'&&!rounds){oval(72,54,26,25,'transparent',white,2);stroke('M107 54 h18 M104 37 l12 -8 M104 71 l12 8',gold,3)}
+ // Sliding spindle stays on the head
+ box(c,-9,-69-lift,18,61+lift,6,ink);box(c,-5,-69-lift,10,60+lift,4,gold);
+ for(let i=0;i<4;i++)box(c,-5,-26-i*13,10,5,1,'#bf7733');
+ box(c,-31,-14,62,12,5,ink);box(c,-26,-11,52,4,2,blue);
+ const co=Math.cos(turn),si=Math.sin(turn);
+ c.save();c.translate(0,-lift);
+ oval(0,0,114,12,ink,trim,3);
+ const grad=c.createLinearGradient(-84,0,84,0);
+ ['#172848','#32499a','#203579','#111d3d','#273e7e'].forEach((v,i)=>grad.addColorStop(i/4,v));
+ shape('M-69 -4 L-83 -123 Q-84 -137 0 -137 Q84 -137 83 -123 L69 -4 Q0 9 -69 -4',grad,trim,2.5);
+ oval(0,-126,82,10,'#4964ba',ice,2);
+ stroke('M-63 -112 L-57 -44','#566dc1',5);
+ shape('M-72 -35 Q0 -24 72 -35 L69 -6 Q0 5 -69 -6Z',blue);
+ stroke('M-72 -35 Q0 -24 72 -35',ice,2);
+ if(co<0){
+  c.save();c.translate(60*si,-73);c.scale(-co,1);
+  box(c,-44,-20,88,40,6,gold);font(c,25,900);c.fillStyle=ink;c.textAlign='center';c.fillText('您好',0,9);c.restore()
+ }
+ const theta=turn-.78,fx=72*Math.sin(theta);
+ if(Math.cos(theta)>0){
+  c.save();c.translate(fx,-18+8*Math.cos(theta));c.scale(.48+.52*Math.cos(theta),1);
+  shape('M0 0 Q-66 -33 -56 -105 Q-32 -96 -18 -73 L-22 -59 L-13 -65 Q4 -44 0 0',red,ink);
+  stroke('M2 2 Q-14 -45 -45 -86','#ffcb84',2);oval(0,-1,9,9,gold,ink);c.restore()
+ }
+ c.restore();
+ if(cut){
+  box(c,-76,-107,152,103,14,'#0b1834');stroke('M-60 -105 H58 M-59 -7 H59',ice,2);
+  box(c,10,-100,9,86,3,'#9cadce');box(c,11,-50-lift*.35,7,36,2,gold);box(c,7,-45-lift*.35,15,7,3,white);
+  const a=3.73-1.18*arm-2.1*ease(f/.19)-2.1*ease((f-.19)/.16)-(tau-5.38)*ease((f-.68)/.25);
+  c.save();c.translate(-10,-54);c.rotate(a);
+  for(let j=0;j<12;j++){box(c,16,-3,8,6,1,'#85a3ec');c.rotate(tau/12)}
+  dot(c,0,0,19,blue);box(c,-4,-4,46,8,3,gold);dot(c,0,0,5,white);c.restore();
+  const top=-46-15*b,btm=-61+15*b;
+  stroke('M'+top+' -81 L'+btm+' -27',ice,6);
+  stroke('M'+top+' -81 L'+(41-15*b)+' -81 L'+(41+16*b)+' -24',ice,4);
+  dot(c,-53.5,-54,4,white);dot(c,41,-54,5,white);
+  dot(c,top,-81,6,red);dot(c,btm,-27,6,red);dot(c,41+16*b,-24,11,gold);
+  dot(c,38+16*b,-27,3,white)
+ }
+ if(lift>60){sparkle(-120,-120,13);sparkle(116,-176,9);sparkle(83,-53,8)}
+ c.restore();c.restore()
+});
+</script></body></html>
