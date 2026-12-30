@@ -1,5 +1,19 @@
 [
   {
+    "slug": "whistlecloud",
+    "name": "补哨云",
+    "title": "这朵云会补口哨？",
+    "icon": "rain",
+    "theme": "midnight",
+    "question": "一阵沙沙声过去，口哨到底断没断？",
+    "scene": "2007 年，Lars Riecke 等人让听众听一批长音。有些中途停过，有些一直在响，中间都夹着一阵噪声。",
+    "idea": "研究者在噪声的频谱里挖出宽窄不同的缺口，改变它遮住长音的能力。噪声足以掩盖那个音时，即使音已经停了，人也可能听成一整声。",
+    "tryIt": "先点鸟，再拎走云。听清空白后，把云放回去。你还能听出两截吗？",
+    "credit": "Riecke 等 · Journal of Neuroscience (2007) · 图 1",
+    "note": "两次都留空 0.30 秒。自制纯音和噪声，金线示意有声区间。听感因人和设备而异。",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6673336/"
+  },
+  {
     "slug": "hattip",
     "name": "迟到的礼帽",
     "title": "人鞠躬，帽子呢？",

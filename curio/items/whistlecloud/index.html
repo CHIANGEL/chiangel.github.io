@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="midnight" data-tone="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>补哨云 · 听听中间那一截</title>
+<link rel="stylesheet" href="../../item.css?v=3">
+<style>
+canvas{touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+#answer{min-height:3.2em;margin:12px 0 0;font-size:14px;color:var(--body);line-height:1.6}
+#stop{min-width:48px;padding:0;flex:0 0 48px}
+#stop:disabled{opacity:.46;cursor:default}
+.buttons{gap:8px}
+.buttons .btn{padding-inline:10px;white-space:nowrap}
+@media(max-width:790px){#answer{font-size:13px;margin-top:6px}.stage{min-height:155px}.controls{padding-top:4px}}
+@media(max-height:425px){.tag{display:none}.copy{padding-top:3px}h1{font-size:21px;margin:3px 0}.tip{margin-bottom:3px}.controls{margin-top:4px}.stage{min-height:122px}}
+@media(min-width:580px) and (max-height:425px){.room{display:grid;grid-template-columns:44% 56%;padding:0 12px;gap:0}.guide{display:block}.hint,#answer{font-size:12px}.stage{margin:0}.buttons .btn{font-size:12px;min-width:0;padding:0 4px}.buttons{gap:4px}}
+body{overflow:auto}
+</style>
+<div class="room">
+ <div class="guide">
+  <div class="copy">
+   <div class="tag">听觉实验　/　2007</div>
+   <h1>这朵云<br>会<em>补口哨</em>？</h1>
+   <p class="hint">一阵杂音盖过去，口哨还在响吗？Riecke 等人让听众隔着噪声，分辨长音有没有断。</p>
+  </div>
+  <div class="controls">
+   <p class="tip">先小声听，再把云往上拎，听中间那一截。</p>
+   <div class="buttons">
+    <button class="btn" id="listen">▶ 听口哨</button>
+    <button class="btn" id="lift">拎走云 ↑</button>
+    <button class="btn" id="stop" aria-label="停止并关闭声音" title="关闭声音" disabled>■</button>
+   </div>
+   <p id="answer" role="status">金线是口哨，蓝色是沙沙声。点小鸟也能听。</p>
+  </div>
+ </div>
+ <div class="stage"><canvas aria-label="两只鸟之间的声波。点云或上下拖动它，按钮也能操作。"></canvas></div>
+</div>
+<script src="../../item.js?v=3"></script>
+<script>
+'use strict';
+const cv=$('canvas'), listen=$('#listen'), lift=$('#lift'), stopKey=$('#stop'), answer=$('#answer');
+let high=false, heightNow=0, drag=null, ctx, src, start=0, enabled=false, heard=0;
+const duration=1.5, gap=.30;
+function samples(rate,noisy){
+ const a=new Float32Array(Math.round(rate*duration));
+ let seed=71, slow=0, fast=0;
+ const k1=1-Math.exp(-tau*520/rate), k2=1-Math.exp(-tau*1450/rate);
+ for(let i=0;i<a.length;i++){
+  const t=i/rate, d=(Math.abs(i-rate*duration/2)-rate*gap/2)/rate;
+  if(d>=0){
+   a[i]=.041*Math.sin(tau*930*t)*Math.min(1,t/.016,(duration-t)/.016,d/.003);
+  }else if(noisy){
+   seed=(Math.imul(1664525,seed)+1013904223)>>>0;
+   const n=seed/2147483648-1;
+   slow+=k1*(n-slow);fast+=k2*(n-fast);
+   a[i]=.24*Math.tanh(5*(fast-slow))*Math.min(1,-d/.003);
+  }
+ }
+ return a;
+}
+function hush(){
+ if(src){src.onended=null;src.stop();src=null}
+ enabled=false; stopKey.disabled=true;listen.textContent='▶ 听口哨';
+}
+function explain(){
+ answer.textContent=heard===3?'两遍都缺了 0.30 秒。云只添了沙沙声，你的耳朵有没有把口哨补上？':
+ high?'空了 0.30 秒。放下云，只加沙沙声，再听一次。':
+ heard?'听成了一声，还是两声？拎走云，沙沙声就没了。':'金线是口哨，蓝色是沙沙声。点小鸟也能听。';
+}
+function play(){
+ hush();
+ try{
+  ctx ||= new (window.AudioContext||window.webkitAudioContext)();
+  const data=samples(ctx.sampleRate,!high), b=ctx.createBuffer(1,data.length,ctx.sampleRate);
+  b.getChannelData(0).set(data);
+  src=ctx.createBufferSource();src.buffer=b;src.connect(ctx.destination);
+  const current=src, flag=high?2:1;
+  src.onended=()=>{if(src===current){src=null;heard|=flag;explain()}};
+  ctx.resume().catch(()=>{if(src===current)fail()});
+  start=ctx.currentTime+.025;src.start(start);
+  enabled=true;stopKey.disabled=false;listen.textContent='↻ 再听';
+  explain();
+ }catch(e){fail()}
+}
+function fail(){hush();answer.textContent='这里没能播放声音。拎起云也能看到口哨的缺口。'}
+function setCloud(value){
+ high=value;lift.textContent=high?'放回云 ↓':'拎走云 ↑';
+ if(enabled)play();else explain();
+}
+listen.onclick=play; lift.onclick=()=>setCloud(!high);
+stopKey.onclick=()=>{hush();answer.textContent='声音已关。点「听口哨」重新开启。'};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+window.addEventListener('pagehide',hush);
+function position(e){
+ const b=cv.getBoundingClientRect(),s=Math.min(b.width/720,b.height/460);
+ return [(e.clientX-b.left-b.width/2)/s,(e.clientY-b.top-b.height/2)/s];
+}
+cv.onpointerdown=e=>{
+ if(drag||e.button!==0)return;
+ const [x,y]=position(e);
+ if(Math.abs(x)<114&&Math.abs(y-49+heightNow*180)<90){
+  cv.setPointerCapture(e.pointerId);drag={id:e.pointerId,y,base:heightNow};
+ }else if(Math.abs(x)>174&&Math.abs(y-76)<115)play();
+};
+cv.onpointermove=e=>{
+ if(drag?.id===e.pointerId)heightNow=clamp(drag.base+(drag.y-position(e)[1])/180,0,1);
+};
+cv.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dy=drag.y-position(e)[1];drag=null;
+ setCloud(Math.abs(dy)<12?!high:dy>0);
+};
+cv.onlostpointercapture=cv.onpointercancel=e=>{if(drag?.id===e.pointerId)drag=null};
+function draw(c,w,h,dt,clock){
+ const s=Math.min(w/720,h/460), t=src?ctx.currentTime-start:-1;
+ const ink=daylight?'#263f76':'#cedfff',gold=daylight?'#b15a00':'#ffcf61',blue=daylight?'#3154bf':'#87caff';
+ const moving=t>=0&&t<duration, x=-210+420*t/duration, fizz=moving&&!high&&Math.abs(x)<42;
+ if(!drag)heightNow+=((+high)-heightNow)*(lowMotion?1:Math.min(1,dt*16));
+ c.save();c.translate(w/2,h/2);c.scale(s,s);c.lineCap=c.lineJoin='round';
+ const stroke=(d,color,size=3)=>{c.strokeStyle=color;c.lineWidth=size;c.stroke(new Path2D(d))};
+ const fill=(d,color)=>{c.fillStyle=color;c.fill(new Path2D(d))};
+ const oval=(x,y,a,b,color)=>{c.beginPath();c.ellipse(x,y,a,b,0,0,tau);c.fillStyle=color;c.fill()};
+ const label=(v,y)=>{font(c,23);c.fillStyle=ink;c.textAlign='center';c.fillText(v,0,y)};
+ c.globalAlpha=.34;
+ stroke('M-370 123 Q0 183 370 123',ink,4);
+ for(let i=0;i<24;i++){
+  let a=i*119%672-336,b=i*79%324-176;
+  if(Math.abs(a)<115||Math.abs(b-47)<67)continue;
+  stroke('M'+a+' '+b+'v8m-4 -4h8',blue,2);
+ }
+ c.globalAlpha=1;
+ for(const dir of [-1,1]){
+  c.save();c.translate(dir*272,52);c.scale(-dir,1);
+  const sing=moving&&(dir<0?x<-42:x>42);
+  stroke('M-13 58v25h10M10 58v24h10',gold,6);
+  fill('M-25 20L-79 53L-53 56L-65 69Q-33 67 -7 49Z','#4c67dd');
+  c.translate(0,sing&&!lowMotion?Math.sin(43*t)*3:0);
+  fill('M-48 16Q-49 -42 -9 -45Q29 -51 36 -10C55 57 26 74 -8 68Q-49 63 -48 16','#85baff');
+  fill('M-25 60Q-12 2 37 1Q54 78 -25 60','#f6faff');
+  fill('M-9 12Q-48 -7 -60 40Q-17 50 -9 12','#506aed');
+  stroke('M-44 31l10 -7M-29 32l6 -6','#9ed6ff',3);
+  stroke('M-14 -40q-4 -14 -16 -17M-7 -42q2 -12 -7 -18','#85baff',6);
+  dot(c,15,-18,7,'#12234f');dot(c,17,-20,2,'white');oval(-1,-4,8,4,'#fa9096');
+  fill('M32 -10L60 -4L34 1Z','#ffbd3f');
+  fill(sing?'M34 3L56 13L34 11Z':'M34 0L58 -3L34 7Z','#ff8942');
+  c.restore();
+  for(let j=0;j<=28;j++){
+   const u=dir*(42+j*6), amp=6+Math.sin(j*Math.PI/28)*19*(.8+.2*Math.cos(j*1.5));
+   const a=amp*(moving&&!lowMotion?1+.65*Math.exp(-((x-u)**2)/450):1);
+   stroke('M'+u+' '+(49-a)+'v'+a*2,gold,3.6);
+  }
+ }
+ if(heightNow>.48){
+  stroke('M-32 39v20M32 39v20M-32 49h64',ink,2);label('0.30 秒',7);
+ }
+ c.save();c.translate(0,49-180*heightNow);
+ if(fizz&&!lowMotion)c.rotate(.045*Math.sin(t*78));
+ const puff='M-61 34C-109 33 -103 -31 -65 -32C-64 -71 -24 -87 3 -61C26 -78 59 -62 63 -30C108 -28 103 33 64 34Z';
+ c.save();c.translate(0,7);fill(puff,'#415de3');c.restore();
+ fill(puff,fizz?'#fff':'#c4e5ff');stroke(puff,'#779bff',3);
+ for(let j=-1;j<=1;j+=2){
+  dot(c,j*23,-26,5,'#182e68');oval(j*39,-17,7,4,'#f68e97');
+  if(fizz)stroke('M'+(j*30)+' -40l'+(-j*14)+' 6','#182e68',4);
+ }
+ if(fizz)oval(0,-19,6,8,'#182e68');else stroke('M-7 -21q7 8 14 0','#182e68',3);
+ for(let i=-10;i<=10;i++){
+  const a=3+Math.abs(Math.sin(i*24.3+(fizz&&!lowMotion?clock*18:0)))*10;
+  stroke('M'+i*6+' '+(12-a)+'v'+(2*a),'#365ad9',3);
+ }
+ c.restore();
+ if(heightNow<.48){
+  stroke('M0 -45V-91m-12 12l12 -12 12 12',blue,4);label('往上拎',-114);
+ }else stroke('M0 -72v32m-11 -11l11 11 11 -11',blue,4);
+ if(moving){
+  if(!lowMotion){stroke('M'+x+' 100v15',ink,3);dot(c,x,115,5,ink)}
+  else dot(c,0,115,5,ink);
+ }
+ c.restore();
+}
+paint(cv,draw);
+</script>
+</html>
