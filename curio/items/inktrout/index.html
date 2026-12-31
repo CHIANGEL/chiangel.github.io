@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="midnight" data-tone="dark">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>死鱼也会逆流？</title>
+<link rel="stylesheet" href="../../item.css?v=3">
+<style>
+body{overflow:auto}
+canvas{cursor:pointer;touch-action:pan-y;user-select:none}
+.buttons .btn{min-width:0;white-space:nowrap;padding:0 10px}
+#answer{font-size:14px;line-height:1.5;color:var(--body);margin-top:10px;min-height:3em}
+#go:before{content:"";width:12px;height:12px;background:#ff8895;border-radius:100% 0 100% 100%;transform:rotate(-45deg);margin-right:5px}
+@media(max-width:790px){.stage{min-height:156px}#answer{font-size:13px;margin-top:4px}.controls{padding-top:0}}
+@media(max-height:450px){.tag{display:none}.copy{padding-top:3px}h1{font-size:21px;margin:3px 0}.tip{margin:0 0 3px}.controls{margin-top:3px}.slider{margin-top:2px}.hint,#answer{font-size:12px}#answer{margin-top:2px}.buttons{gap:6px}.buttons .btn{font-size:13px;height:37px}}
+@media(min-width:570px) and (max-height:450px){.room{display:grid;grid-template-columns:41% 59%;gap:0;padding:0 12px}.guide{display:block}.stage{margin:0}.buttons .btn{padding:0 3px}}
+</style>
+<div class="room">
+ <div class="guide">
+  <div class="copy">
+   <div class="tag">水槽实验　/　2006</div>
+   <h1>死鱼也会<br><em>逆流</em>？</h1>
+   <p class="hint">鱼能完全靠水流往前游吗？研究者把一条<b>死鳟鱼</b>系在柱后，拍下了线松开后的半秒多。</p>
+  </div>
+  <div class="controls">
+   <p class="tip">点一滴红墨，看鱼鼻和墨往哪边跑。</p>
+   <div class="buttons"><button class="btn" id="go">滴墨慢放</button><button class="btn" id="back">↺ 复位</button></div>
+   <label class="slider">拨时间<input id="time" type="range" min="370" max="430" value="370"><output id="stamp" for="time"></output></label>
+   <p id="answer" aria-live="polite"></p>
+  </div>
+ </div>
+ <div class="stage"><canvas aria-label="鳟鱼和红墨从同一条竖线出发。点按播放或暂停。"></canvas></div>
+</div>
+<script src="../../item.js?v=3"></script>
+<script>
+(()=>{
+const canvas=$('canvas'),go=$('#go'),time=$('#time');
+let t=0,running=false,last='';
+function sync(){
+ time.value=Math.round(370+60*t);
+ time.style.setProperty('--val',100*t+'%');
+ $('#stamp').textContent=(3.7+.6*t).toFixed(2)+' s';
+ const state=running?'暂停':t===1?'再滴一滴':t?'继续':'滴墨慢放';
+ if(last!==state){
+  go.textContent=last=state;
+  $('#answer').textContent=t===1?'红墨顺流，鱼却逆流约 5 厘米。漩涡替它摆尾，尾巴就有了推力。':!t&&!running?'竖线标着鱼鼻起点。墨迹示意水流方向，鱼鼻位置取自论文图 5。':'看柱子和鱼之间的线，它越来越松。拖动时间条可以倒放。';
+ }
+}
+go.onclick=canvas.onclick=()=>{if(t===1)t=0;running=!running;sync()};
+$('#back').onclick=()=>{running=false;t=0;sync()};
+time.oninput=()=>{running=false;t=(+time.value-370)/60;sync()};
+sync();
+paint(canvas,(c,w,h,dt,now)=>{
+ if(running){t=Math.min(1,t+dt/4.2);if(t===1)running=false;sync()}
+ const light=daylight,ink=light?'#152852':'#eef6ff',blue=light?'#335fc1':'#85ceff',red=light?'#c12650':'#ff798d',gold=light?'#995213':'#ffdb77';
+ const s=Math.min(w/760,h/408),size=Math.max(17,Math.min(27,12/s)),{sin,cos}=Math;
+ c.save();c.translate(w/2-380*s,h/2);c.scale(s,s);c.lineCap='round';c.lineJoin='round';
+ function label(str,x,y,col=ink,align='center'){c.fillStyle=col;font(c,size,600);c.textAlign=align;c.textBaseline='middle';c.fillText(str,x,y)}
+ function line(a,col,b=2){path(c,a,col,b)}
+ function arrow(x,y,end,col){let d=Math.sign(end-x);line([[x,y],[end,y]],col,4);line([[end-10*d,y-7],[end,y],[end-10*d,y+7]],col,4)}
+ // Graph 5, nose position in cm at 0.1 s intervals
+ const pos=[15,14.6,13.8,13,12,11.2,10],i=Math.min(5,Math.floor(t*6)),n=pos[i]+(pos[i+1]-pos[i])*(6*t-i);
+ const x=72+19*n,start=357,phase=t*tau*1.55;
+ function mid(u){return 14+(21-20*u+52*u*u*u)*sin(phase-6*u)}
+ c.globalAlpha=.1;box(c,12,-147,736,294,38,blue);
+ c.globalAlpha=.26;
+ for(let j=0;j<94;j++){
+  let a=20+(j*137+345*t)%694,b=(j*57%249)-126;
+  line([[a,b],[a+5+j%19,b]],blue,j%3+1)
+ }
+ for(let j=-3;j<7;j++){
+  let a=116+j*110+330*t,b=j%2?64:-43;
+  if(a<105||a>712)continue;
+  c.globalAlpha=.42*Math.min(1,(a-105)/50,(712-a)/70);
+  for(let k=0;k<3;k++){
+   let p=[];for(let m=0;m<70;m++){let r=m*.6+k*4,v=.122*m+phase*.5;p.push([a+1.22*r*cos(v),b+(j%2?1:-1)*r*sin(v)])}
+   line(p,blue,k?1.5:3)
+  }
+ }
+ c.globalAlpha=1;
+ c.setLineDash([6,8]);line([[start,-141],[start,147]],ink,2.5);c.setLineDash([]);
+ label('水流',28,-175,blue,'left');arrow(96,-175,183,blue);
+ label('鱼鼻起点',start,-175);
+ label('慢放示意',728,-175,ink,'right');
+ // D-section post and slack tether
+ c.fillStyle=light?'#809ad9':'#485d98';c.beginPath();c.arc(72,14,48,Math.PI/2,1.5*Math.PI);c.closePath();c.fill();
+ line([[72,-33],[72,61]],ink,4);dot(c,62,14,5,ink);
+ c.beginPath();c.moveTo(62,14);c.bezierCurveTo(150,41+115*t,x-48,87+65*t,x,mid(0));c.strokeStyle=ink;c.lineWidth=2;c.stroke();
+ // A flexible, spotted trout. All features follow its centreline.
+ const pt=(u,v=0)=>[x+338*u,mid(u)+v];
+ function fin(points){
+  let q=points.map(([u,v])=>pt(u,v));path(c,q,'#ed9766');path(c,q,'#ffd79b',2,true);
+  for(let k=1;k<5;k++)line([q[0],q[1].map((v,j)=>v+(q[2][j]-v)*k/5)],'#aa493d',1.5)
+ }
+ fin([[.77,0],[1,-39],[.96,0],[1,39],[.78,6]]);
+ fin([[.78,0],[1,39],[.96,0]]);
+ fin([[.32,-21],[.45,-52],[.56,-36],[.56,-12]]);
+ fin([[.56,12],[.66,39],[.69,22],[.69,9]]);
+ const rad=u=>4+32*Math.pow(Math.max(0,sin(u/.85*Math.PI)),.56)*(1-u);
+ let up=[],down=[];
+ for(let j=0;j<=85;j++){let u=j/100;up.push(pt(u,-rad(u)));down.unshift(pt(u,rad(u)))}
+ const outline=up.concat(down);
+ path(c,outline,'#a9e5e5');path(c,outline,light?'#214d71':'#defaff',2.5,true);
+ c.save();c.clip();
+ function stripe(a,b,col){let p=[],q=[];for(let j=0;j<=85;j++){let u=j/100;p.push(pt(u,a*rad(u)));q.unshift(pt(u,b*rad(u)))}path(c,p.concat(q),col)}
+ stripe(-1,-.45,'#4692a6');stripe(-.45,-.2,'#7acac9');stripe(-.05,.24,'#ff9387');stripe(.55,1,'#fff0cf');
+ for(let j=0;j<76;j++){let u=.14+(j*41%69)/100;dot(c,...pt(u,rad(u)*((j*23%37)/29-.91)),1.3+j%3*.7,'#214864')}
+ c.restore();
+ fin([[.21,8],[.31,29],[.33,19],[.26,9]]);
+ line([pt(.155,-18),pt(.183,-6),pt(.17,10),pt(.15,18)],'#287184',2.8);
+ dot(c,...pt(.083,-5),9,'#ffda80');dot(c,...pt(.083,-5),6,'#112542');dot(c,...pt(.077,-7),2,'white');
+ line([pt(0,2),pt(.066,6),pt(.096,4)],'#183352',2.6);
+ // The dye is a direction cue, independent of the position trace.
+ const head=start+t*319;
+ for(let j=0;j<15;j++){
+  let p=[];for(let k=0;k<=42;k++){
+   let f=k/42,a=head-210*t*f*(.4+.6*sin(j*13)**2);
+   p.push([a,-106+t*(14*sin(a*.043+j*.21)+f*13*sin(j*4))])
+  }
+  c.globalAlpha=.12+.04*(j%4);line(p,red,2+j%6)
+ }
+ c.globalAlpha=1;
+ let y=-106+12*t*sin(head*.043+1.4);
+ dot(c,head,y,13,red);dot(c,head-3,y-4,4,'#fff');
+ if(!t){c.globalAlpha=1;line([[start-27,-106],[start-84,-106]],red,2);label('点我',start-98,-106,red,'right');c.beginPath();c.arc(start,y,lowMotion?22:23+3*sin(now*4),0,tau);c.strokeStyle=red;c.stroke();c.globalAlpha=1}
+ line([[x,mid(0)+6],[x,148]],gold,2.5);dot(c,x,mid(0),5,gold);
+ if(start-x>16)arrow(start,144,x,gold);
+ for(let j=0;j<=35;j++){let a=72+19*j;line([[a,154],[a,j%5?159:166]],blue,2)}
+ label('柱背',72,186);label('10',262,186);label('15',357,186);label('20 cm',452,186);
+ label('距柱约 '+Math.round(n)+' cm',734,186,gold,'right');
+ c.restore()
+});
+})();
+</script>
+</html>

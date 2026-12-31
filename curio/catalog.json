@@ -1,5 +1,19 @@
 [
   {
+    "slug": "inktrout",
+    "name": "死鱼逆流",
+    "title": "死鱼也会逆流？",
+    "icon": "rain",
+    "theme": "midnight",
+    "question": "鱼已经死了，谁还在替它摆尾？",
+    "scene": "为了弄清鱼能不能完全靠水流借力，Beal 等人把一条死鳟鱼系在水槽里的 D 形柱后。高速摄影拍到，线已经松了，鱼还在靠近柱子。",
+    "idea": "柱后两侧轮流脱落的漩涡让柔软的鱼身左右摆动，尾巴由此产生推力。研究者还把鱼拿走测了流速。鱼原来摆动的那段水里，就连测到的最小纵向流速也指向下游。",
+    "tryIt": "点红墨，把时间拨回 3.7 秒，再慢慢往前拖。鱼鼻到达吸力区边缘之前，已经逆流走了多远？",
+    "credit": "Beal 等 · Passive propulsion in vortex wakes (2006) · 图 3–5",
+    "note": "鱼鼻位置按图 5 约读。红墨只示意另测的流向，摆尾、涡纹和松线为示意。到约 4.3 秒停下，此后吸力也会拉鱼。",
+    "url": "https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/6/58/files/2022/03/BealEtAl2006.pdf#page=8"
+  },
+  {
     "slug": "whistlecloud",
     "name": "补哨云",
     "title": "这朵云会补口哨？",
